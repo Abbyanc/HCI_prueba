@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo - Práctica HCI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Conecta Empleo</h1>
+      <small>Plataforma Inclusiva de Desarrollo Profesional</small>
+    </div>
+    <nav class="nav-buttons" aria-label="Navegación de segmentos">
+      <button class="active" onclick="mostrarPantalla('seg1', this)">1. Recién Egresados</button>
+      <button onclick="mostrarPantalla('seg2', this)">2. Cambio de Sector</button>
+      <button onclick="mostrarPantalla('seg3', this)">3. Accesibilidad / Baja Exp.</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PANTALLA 1: RECIÉN EGRESADOS -->
+    <section id="seg1" class="pantalla activa">
+      <span class="badge">Segmento 1: Estudiantes y Recién Egresados</span>
+      <h2>Oportunidades Filtradas y Estado de Postulación</h2>
+      <p>Visualiza requisitos claros antes de postular y haz seguimiento en tiempo real.</p>
+
+      <div class="card">
+        <h3>Practicante Preprofesional UX/UI - TechCorp</h3>
+        <p><strong>Requisitos indispensables:</strong> Estudiante de 7mo ciclo en adelante • Modalidad Híbrida • Subvención: S/ 1,500</p>
+        <p><strong>Fecha límite:</strong> 20 de diciembre (Recordatorio activo)</p>
+        <button class="btn-cta" onclick="confirmarPostulacion()">Postular en 1 clic (CV guardado)</button>
+        <p id="estado-postulacion" class="feedback"></p>
+      </div>
+
+      <div class="ia-box">
+        <h4>Asistente IA: Brecha de Habilidades (Control del Usuario)</h4>
+        <p>La IA sugiere reforzar <strong>Prototipado en Figma</strong> para aumentar tu compatibilidad al 90%.</p>
+        <label><input type="checkbox" checked onchange="toggleIA(this, 'ia-res-1')"> Activar recomendaciones basadas en mi perfil académico</label>
+        <p id="ia-res-1" class="ia-status">Estado: Sugerencias activas. Puedes desmarcar la casilla para ver todas las ofertas sin filtro.</p>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CAMBIO DE SECTOR -->
+    <section id="seg2" class="pantalla">
+      <span class="badge">Segmento 2: Profesionales en Transición Laboral</span>
+      <h2>Comparador de Ofertas y Habilidades Transferibles</h2>
+      <p>Compara beneficios y traduce tus conocimientos actuales a nuevos rubros.</p>
+
+      <div class="card">
+        <h3>Comparativa Rápida: Analista de Procesos vs. Product Owner</h3>
+        <ul>
+          <li><strong>Remuneración:</strong> S/ 4,500 vs. S/ 5,200</li>
+          <li><strong>Modalidad:</strong> Remoto 100% vs. Híbrido (2 días oficina)</li>
+          <li><strong>Crecimiento:</strong> Línea de carrera corporativa vs. Certificaciones ágiles pagadas</li>
+        </ul>
+      </div>
+
+      <div class="ia-box">
+        <h4>Asistente IA: Mapeador de Habilidades Transferibles</h4>
+        <p>Selecciona el criterio prioritario para recalcular el ranking de transición:</p>
+        <select onchange="cambiarCriterioIA(this.value)" class="select-criterio">
+          <option value="salario">Priorizar Rango Salarial</option>
+          <option value="remoto">Priorizar Trabajo Remoto</option>
+          <option value="habilidades">Priorizar Habilidades Actuales</option>
+        </select>
+        <p id="ia-res-2" class="feedback">Ranking actualizado según: Rango Salarial.</p>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: ACCESIBILIDAD Y POCA EXPERIENCIA DIGITAL -->
+    <section id="seg3" class="pantalla">
+      <span class="badge">Segmento 3: Usuarios con Dificultades Visuales o Poca Exp. Digital</span>
+      <h2>Búsqueda Guiada y Lenguaje Claro</h2>
+      <p>Interfaz simplificada, alto contraste y glosario automático de términos técnicos.</p>
+
+      <button class="btn-cta btn-secundario" onclick="document.getElementById('seg3').classList.toggle('texto-grande')">
+        Aumentar / Restablecer Tamaño de Letra
+      </button>
+
+      <div class="card">
+        <h3>Asistente Administrativo (Sin jerga técnica)</h3>
+        <p><strong>¿Qué harás?:</strong> Organizar documentos digitales y atender consultas de clientes por correo.</p>
+        <p><strong>Privacidad garantizada:</strong> Solo empresas verificadas verán tu teléfono.</p>
+        <button class="btn-cta" onclick="alert('Tus datos están protegidos. Solo se enviará tu nombre y teléfono.')">Solicitar contacto directo</button>
+      </div>
+
+      <div class="ia-box">
+        <h4>Asistente IA: Traductor de Términos Técnicos</h4>
+        <p>Término detectado en oferta: <em>"Metodologías Ágiles / Scrum"</em>.</p>
+        <button class="btn-cta" onclick="document.getElementById('glosario-ia').style.display='block'">Explicar en palabras sencillas</button>
+        <p id="glosario-ia" class="glosario-oculto"><strong>Traducción IA:</strong> Forma de trabajar en equipo entregando avances pequeños cada semana.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function mostrarPantalla(id, boton) {
+      document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+      document.querySelectorAll('.nav-buttons button').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('activa');
+      boton.classList.add('active');
+    }
+
+    function confirmarPostulacion() {
+      document.getElementById('estado-postulacion').textContent =
+        "✓ Postulación registrada con éxito (Código #CE-894). No necesitas volver a enviar tu CV.";
+    }
+
+    function toggleIA(checkbox, textoId) {
+      document.getElementById(textoId).textContent = checkbox.checked
+        ? "Estado: Sugerencias activas según tu perfil."
+        : "Estado: Filtro IA desactivado por el usuario. Mostrando resultados generales.";
+    }
+
+    function cambiarCriterioIA(valor) {
+      const textos = {
+        salario: "Ranking actualizado según: Rango Salarial.",
+        remoto: "Ranking actualizado según: Modalidad 100% Remota.",
+        habilidades: "Ranking actualizado según: Compatibilidad de Habilidades."
+      };
+      document.getElementById('ia-res-2').textContent = textos[valor];
+    }
+  </script>
+</body>
+</html>
